@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Security Events - HIDS{% endblock %}
+
+{% block content %}
+<h1>Security Events</h1>
+<form method="get" class="filters">
+  <label>Severity
+    <select name="severity">
+      <option value="">All</option>
+      {% for value, label in severities %}
+      <option value="{{ value }}" {% if value == severity %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Category
+    <select name="category">
+      <option value="">All events</option>
+      {% for name in categories %}
+      <option value="{{ name }}" {% if name == category %}selected{% endif %}>{{ name|title }} events</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Date <input type="date" name="date" value="{{ date }}"></label>
+  <button>Apply</button>
+  <a href="{% url 'events' %}">Reset</a>
+</form>
+<div id="live">
+{% partialdef live inline %}
+{% include "alert_table.html" with alerts=page %}
+<p class="pages">
+  {% if page.has_previous %}<a href="?severity={{ severity|urlencode }}&amp;category={{ category|urlencode }}&amp;date={{ date }}&amp;page={{ page.previous_page_number }}">Newer</a>{% endif %}
+  <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}, {{ page.paginator.count }} events</span>
+  {% if page.has_next %}<a href="?severity={{ severity|urlencode }}&amp;category={{ category|urlencode }}&amp;date={{ date }}&amp;page={{ page.next_page_number }}">Older</a>{% endif %}
+</p>
+{% endpartialdef %}
+</div>
+{% endblock %}

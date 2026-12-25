@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Login - HIDS{% endblock %}
+
+{% block content %}
+<form method="post" class="login">
+  <h1>HIDS</h1>
+  <p class="muted">Host-Based Intrusion Detection System</p>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <label>Username {{ form.username }}</label>
+  <label>Password {{ form.password }}</label>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button>Log in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<p>The current state of these files will become trusted. Continue only if you made these changes yourself.</p>
+<form method="post">
+  {% csrf_token %}
+  <ul>
+    {% for file in files %}
+      <li>{{ file.path }} - {{ file.status_labels|join:", " }}</li>
+      <input type="hidden" name="{{ checkbox_name }}" value="{{ file.pk }}">
+    {% endfor %}
+  </ul>
+  <input type="hidden" name="action" value="update_trusted_baseline">
+  <input type="hidden" name="confirm" value="yes">
+  <input type="submit" value="Yes, trust the current state">
+  <a href="{% url 'admin:monitoring_monitoredfile_changelist' %}">Cancel</a>
+</form>
+{% endblock %}

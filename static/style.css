@@ -1,0 +1,102 @@
+:root {
+  --background: #0f1a2e;
+  --panel: #17253d;
+  --border: #2b3c5a;
+  --text: #e8edf5;
+  --muted: #a3b1c8;
+  --link: #8cb8f5;
+  --green: #5fd08a;
+  --orange: #f3b04f;
+  --red: #ff8080;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--link); }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 12px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; flex: 1; }
+nav a { color: var(--muted); text-decoration: none; padding: 4px 0; }
+nav a:hover, nav a.current { color: var(--text); }
+nav a.current { border-bottom: 2px solid var(--link); }
+
+main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 32px 0 12px; }
+
+/* Tables */
+#live { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+table.modules { max-width: 440px; }
+tr.watched { background: #33301f; }
+
+.path { overflow-wrap: anywhere; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--muted); }
+.mono { font-family: Menlo, monospace; font-size: 13px; }
+.error { color: var(--orange); }
+.danger { color: var(--red); }
+
+/* Numbers on the dashboard */
+.numbers { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 24px 0; }
+.numbers dt { color: var(--muted); font-size: 13px; }
+.numbers dd { margin: 0; font-size: 28px; font-variant-numeric: tabular-nums; }
+
+/* Status labels. The default color is orange, which means a warning. */
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  color: var(--orange);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.badge.unchanged { color: var(--green); }
+.badge.info { color: var(--muted); }
+.badge.high, .badge.modified, .badge.deleted, .badge.ownership-changed { color: var(--red); }
+
+.state { margin-right: 12px; color: var(--orange); }
+.state::before { content: "\25CF  "; }
+.state.active { color: var(--green); }
+.state.inactive { color: var(--muted); }
+.state.error { color: var(--red); }
+
+/* Forms */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 16px; }
+input, select, button {
+  padding: 6px 10px;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  color-scheme: dark;
+}
+button { background: #28497a; cursor: pointer; }
+button:hover { background: #335c98; }
+button.link { background: none; border: none; color: var(--muted); }
+button.link:hover { color: var(--text); }
+
+.login { max-width: 320px; margin: 80px auto; display: grid; gap: 16px; }
+.login h1, .login p { margin: 0; }
+.login input { width: 100%; }
+.errorlist { margin: 0; padding: 0; list-style: none; color: var(--red); }

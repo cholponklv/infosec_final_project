@@ -1,0 +1,18 @@
+<table>
+  <thead>
+    <tr><th>Time</th><th>Severity</th><th>Event</th><th>Source</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    {% for alert in alerts %}
+    <tr>
+      <td class="nowrap">{{ alert.timestamp|date:"Y-m-d H:i:s" }}</td>
+      <td><span class="badge {{ alert.severity|lower }}">{{ alert.severity }}</span></td>
+      <td class="nowrap">{{ alert.get_event_type_display }}</td>
+      <td class="path">{{ alert.source }}</td>
+      <td class="path">{{ alert.message }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="muted">No security events found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

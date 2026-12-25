@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Processes - HIDS{% endblock %}
+
+{% block content %}
+<h1>Processes</h1>
+<form method="get" class="filters">
+  <label>Process name <input type="search" name="q" value="{{ search }}"></label>
+  <button>Search</button>
+  <a href="{% url 'admin:monitoring_watchlistprocess_changelist' %}">Edit watchlist</a>
+</form>
+<div id="live">
+{% partialdef live inline %}
+<p class="muted">Processes shown: {{ processes|length }}</p>
+<table>
+  <thead><tr><th>PID</th><th>Name</th><th>User</th><th>Status</th><th>Watchlist</th></tr></thead>
+  <tbody>
+    {% for process in processes %}
+    <tr {% if process.on_watchlist %}class="watched"{% endif %}>
+      <td class="mono">{{ process.pid }}</td>
+      <td class="path">{{ process.name }}</td>
+      <td>{{ process.username|default:"-" }}</td>
+      <td>{{ process.status }}</td>
+      <td>{% if process.on_watchlist %}<span class="badge medium">On watchlist</span>{% else %}-{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="muted">No processes found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endpartialdef %}
+</div>
+{% endblock %}

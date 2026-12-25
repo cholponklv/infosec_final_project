@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ file.name }} - HIDS{% endblock %}
+
+{% block content %}
+<h1>{{ file.name }}</h1>
+<p class="muted path">{{ file.path }}</p>
+<div id="live">
+{% partialdef live inline %}
+<p>{% include "file_status.html" %}
+   <span class="muted">Last checked: {{ file.last_checked|date:"Y-m-d H:i:s" }}</span></p>
+{% if not file.original_hash %}
+<p class="muted">This file has no trusted baseline. An administrator can create it in Admin.</p>
+{% endif %}
+<table>
+  <thead><tr><th></th><th>Trusted baseline</th><th>Current state</th></tr></thead>
+  <tbody>
+    <tr>
+      <th>SHA-256</th>
+      <td class="mono path">{{ file.original_hash|default:"-" }}</td>
+      <td class="mono path">{{ file.current_hash|default:"-" }}</td>
+    </tr>
+    <tr>
+      <th>Permissions</th>
+      <td class="mono">{{ file.original_permissions|default:"-" }} {{ file.original_symbolic }}</td>
+      <td class="mono">{{ file.current_permissions }} {{ file.current_symbolic }}</td>
+    </tr>
+    <tr>
+      <th>Owner UID</th>
+      <td class="mono">{{ file.original_uid|default_if_none:"-" }}</td>
+      <td class="mono">{{ file.current_uid }}</td>
+    </tr>
+    <tr>
+      <th>Group GID</th>
+      <td class="mono">{{ file.original_gid|default_if_none:"-" }}</td>
+      <td class="mono">{{ file.current_gid }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Related security events</h2>
+{% include "alert_table.html" %}
+{% endpartialdef %}
+</div>
+{% endblock %}

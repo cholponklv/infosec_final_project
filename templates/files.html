@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}File Integrity - HIDS{% endblock %}
+
+{% block content %}
+<h1>File Integrity</h1>
+<p><a href="{% url 'admin:monitoring_monitoredfile_add' %}">Add file</a> |
+   <a href="{% url 'admin:monitoring_monitoreddirectory_add' %}">Add directory</a></p>
+<div id="live">
+{% partialdef live inline %}
+<table>
+  <thead>
+    <tr>
+      <th>File</th><th>Status</th><th>Original permissions</th><th>Current permissions</th>
+      <th>Owner</th><th>Current SHA-256</th><th>Last checked</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for file in files %}
+    <tr>
+      <td class="path">
+        <a href="{% url 'file_detail' file.pk %}">{{ file.name }}</a><br>
+        <span class="muted">{{ file.path }}</span>
+      </td>
+      <td>{% include "file_status.html" %}</td>
+      <td class="mono">{{ file.original_permissions|default:"-" }}</td>
+      <td class="mono">{{ file.current_permissions }}</td>
+      <td>{{ file.owner }}</td>
+      <td class="mono" title="{{ file.current_hash }}">{{ file.current_hash|truncatechars:13|default:"-" }}</td>
+      <td class="nowrap">{{ file.last_checked|date:"Y-m-d H:i:s" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" class="muted">No files are monitored. Add a file or a directory.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endpartialdef %}
+</div>
+{% endblock %}

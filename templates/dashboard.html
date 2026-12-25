@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - HIDS{% endblock %}
+
+{% block content %}
+<h1>Host-Based Intrusion Detection System</h1>
+<div id="live">
+{% partialdef live inline %}
+  <p>
+    {% if status.is_running %}
+      <span class="state active">Monitoring Active</span>
+    {% else %}
+      <span class="state inactive">Monitoring Inactive</span>
+      <span class="muted">Start it with: python manage.py monitor</span>
+    {% endif %}
+    <span class="muted">Last system check: {{ status.last_check|date:"Y-m-d H:i:s"|default:"never" }}</span>
+  </p>
+
+  <dl class="numbers">
+    <div><dt>Monitored files</dt><dd>{{ status.monitored_files }}</dd></div>
+    <div><dt>Running processes</dt><dd>{{ status.running_processes }}</dd></div>
+    <div><dt>Events today</dt><dd>{{ events_today }}</dd></div>
+    <div><dt>High alerts today</dt><dd {% if high_today %}class="danger"{% endif %}>{{ high_today }}</dd></div>
+    <div><dt>Failed logins today</dt><dd>{{ failed_logins_today }}</dd></div>
+  </dl>
+
+  <h2>Modules</h2>
+  <table class="modules">
+    {% for name, state in modules %}
+    <tr>
+      <td>{{ name }}</td>
+      <td>
+        {% if status.is_running %}
+          <span class="state {{ state|lower }}">{{ state|title }}</span>
+        {% else %}
+          <span class="state inactive">Inactive</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if status.is_running and status.error_message %}
+    <p class="error">{{ status.error_message|linebreaksbr }}</p>
+  {% endif %}
+
+  <h2>Latest security events</h2>
+  {% include "alert_table.html" %}
+{% endpartialdef %}
+</div>
+{% endblock %}

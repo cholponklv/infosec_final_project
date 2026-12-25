@@ -1,0 +1,18 @@
+# Secrets and local configuration
+.env
+
+# Virtual environment and Python cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime data: the database holds real events from this computer
+db.sqlite3*
+monitor.lock
+*.log
+
+# macOS and IDE files
+.DS_Store
+.idea/
+.vscode/
